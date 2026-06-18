@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Notes & Social Share Hub</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="glow-container">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>BigQuery</h1>
+                    <p>Release Feed Hub</p>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <button id="refresh-btn" class="btn btn-primary" title="Refresh Release Notes">
+                    <span class="btn-text">Refresh Feed</span>
+                    <i class="fa-solid fa-arrows-rotate spinner-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <section class="tweet-composer-panel hidden" id="composer-panel">
+            <div class="panel-header">
+                <h3><i class="fa-brands fa-twitter"></i> Tweet Composer</h3>
+                <button id="close-composer" class="btn-icon" title="Close Panel"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="panel-body">
+                <div class="selected-context">
+                    <span class="context-tag" id="composer-tag">Feature</span>
+                    <span class="context-date" id="composer-date">June 17, 2026</span>
+                </div>
+                <textarea id="tweet-textarea" maxlength="280" placeholder="What's happening?"></textarea>
+                <div class="composer-footer">
+                    <span id="char-counter">280</span>
+                    <button id="tweet-submit-btn" class="btn btn-tweet">
+                        <span>Tweet</span>
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="feed-section">
+            <div class="feed-filter-bar">
+                <div class="filter-group">
+                    <button class="filter-tab active" data-filter="all">All Updates</button>
+                    <button class="filter-tab" data-filter="Feature">Features</button>
+                    <button class="filter-tab" data-filter="Announcement">Announcements</button>
+                    <button class="filter-tab" data-filter="Issue">Issues & Deprecations</button>
+                </div>
+                <div id="status-message" class="status-msg">Loading latest notes...</div>
+            </div>
+
+            <div id="releases-container" class="releases-grid">
+                <!-- Dynamic cards go here -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>BigQuery Release Notes Hub &bull; Made with <i class="fa-solid fa-heart" style="color: #ff4a5a;"></i> &bull; Connected directly to Google Cloud Platform Feed</p>
+    </footer>
+
+    <!-- Link JS -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
